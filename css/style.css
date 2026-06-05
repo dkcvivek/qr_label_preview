@@ -1,0 +1,195 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #111110;
+  --muted: #888;
+  --rule: #e0dedd;
+  --bg: #f5f4f2;
+  --white: #ffffff;
+  --mono: "IBM Plex Mono", monospace;
+  --sans: "IBM Plex Sans", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  font-family: var(--sans);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  height: 52px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.wordmark {
+  font-family: var(--mono);
+  font-size: 13px;   
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.wordmark span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.label-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.print-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.print-btn:hover {
+  opacity: 0.75;
+}
+
+.stage {
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.paper {
+  width: 768px;
+  height: 1056px;
+  background: var(--white);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+  position: relative;
+  flex-shrink: 0;
+  transform-origin: top center;
+}
+
+/* margin: 2mm = 7.56px,
+   label: 16×27mm = 60.47×102.05px, 
+   gap: 0, cols: 12, rows: 10  
+*/
+.label-grid {
+  position: absolute;
+  top: 7.56px;
+  left: 7.56px;
+  display: grid;
+  grid-template-columns: repeat(12, 60.47px);
+  grid-template-rows: repeat(10, 102.05px);
+  gap: 0;
+}
+
+/* ── Single label: 60.47 × 102.05px ── */
+.label {
+  width: 60.47px;
+  height: 102.05px;
+  overflow: hidden;
+  position: relative;
+  background: var(--white);
+  /* subtle cell border for screen — removed in print */
+  outline: 0.26px solid rgba(0, 0, 0, 0.06);
+}
+
+/* QR: 12×12mm = 45.35×45.35px, left 2mm=7.56px, top 10.5mm=39.69px */
+.label-qr {
+  position: absolute;
+  left: 7.56px;
+  top: 41.57px;
+  width: 45.35px;
+  height: 45.35px;
+  image-rendering: pixelated;
+}
+
+/* Serial below QR: from 22.5mm = 85.04px to 26mm = 98.27px */
+.label-serial {
+  position: absolute;
+  left: 3.78px;
+  right: 3.78px;
+  top: 30.24px;
+  font-family: Arial, sans-serif;
+  font-size: 2mm;
+  color: #000;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ── Loading overlay ── */
+#loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--rule);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Print styles ── */
+@media print {
+  body {
+    background: white;
+  }
+  header {
+    display: none;
+  }
+  .stage {
+    padding: 0;
+  }
+  .paper {
+    box-shadow: none;
+    transform: none !important;
+  }
+ 
+}
+
+/* ── Responsive scale ── */
+@media (max-width: 900px) {
+  .stage {
+    padding: 20px;
+  }
+}
